@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cole0204 様 求人メディアサイト制作ご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2744;
+    --blue: #2d5be3;
+    --blue-light: #e8eefb;
+    --sky: #7fa8e8;
+    --teal: #0f7a6e;
+    --teal-light: #e6f4f2;
+    --warm-white: #f8f8f6;
+    --warm-gray: #f2f0ea;
+    --text-dark: #111827;
+    --text-mid: #374151;
+    --text-light: #6b7280;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --border: rgba(0,0,0,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  /* ===== MOBILE FIRST ===== */
+  .page-layout { display: flex; flex-direction: column; }
+
+  .header-sidebar {
+    background: var(--navy);
+    color: white;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--sky);
+    border: 1px solid var(--sky);
+    padding: 4px 10px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 1.4rem;
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+    color: #fff;
+  }
+
+  .hero-subtitle {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-note {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.25);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .header-nav { display: none; }
+  .sidebar-footer { display: none; }
+
+  /* ===== MAIN ===== */
+  .content-main { padding: 2.5rem 1.25rem; }
+
+  /* ===== CONCEPT ===== */
+  .concept-hero {
+    margin-bottom: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .concept-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .concept-headline {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 1.55rem;
+    line-height: 1.75;
+    color: var(--text-dark);
+    margin-bottom: 1.2rem;
+  }
+
+  .concept-body {
+    font-size: 0.87rem;
+    color: var(--text-mid);
+    line-height: 1.95;
+  }
+
+  /* ===== SECTIONS ===== */
+  .proposal-card {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proposal-card:last-of-type { border-bottom: none; }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-num {
+    width: 26px;
+    height: 26px;
+    background: var(--navy);
+    color: white;
+    font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .section-title h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== FEATURE LIST ===== */
+  .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1rem 1.1rem;
+    background: white;
+    border: 1px solid var(--border);
+  }
+
+  .feature-tag {
+    font-size: 0.62rem;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .feature-tag.media { background: var(--blue-light); color: var(--blue); }
+  .feature-tag.job   { background: var(--teal-light); color: var(--teal); }
+  .feature-tag.ux    { background: var(--accent-light); color: var(--accent); }
+  .feature-tag.ops   { background: var(--warm-gray); color: var(--text-light); }
+
+  .feature-text h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    color: var(--text-dark);
+    line-height: 1.4;
+  }
+
+  .feature-text p {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ===== SITE FLOW ===== */
+  .site-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 1.2rem;
+  }
+
+  .site-flow-item { display: flex; }
+
+  .flow-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40px;
+    flex-shrink: 0;
+  }
+
+  .flow-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--blue);
+    margin-top: 16px;
+    flex-shrink: 0;
+  }
+
+  .flow-connector {
+    width: 1px;
+    flex: 1;
+    background: rgba(45,91,227,0.2);
+    margin: 3px 0;
+  }
+
+  .site-flow-item:last-child .flow-connector { display: none; }
+
+  .flow-content {
+    flex: 1;
+    padding: 0.8rem 0 0.8rem 0.3rem;
+  }
+
+  .flow-content h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    color: var(--text-dark);
+  }
+
+  .flow-content p {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .flow-badge {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-family: 'DM Mono', monospace;
+    background: var(--blue-light);
+    color: var(--blue);
+    padding: 2px 8px;
+    margin-top: 4px;
+  }
+
+  /* ===== TECH STACK ===== */
+  .tech-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .tech-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0.8rem;
+    align-items: start;
+    padding: 0.9rem 1rem;
+    background: white;
+    border: 1px solid var(--border);
+  }
+
+  .tech-label {
+    font-size: 0.68rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-light);
+    padding-top: 2px;
+    line-height: 1.4;
+  }
+
+  .tech-value {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  /* ===== PROCESS ===== */
+  .process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .process-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    background: white;
+    border: 1px solid var(--border);
+  }
+
+  .process-num {
+    font-size: 0.62rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--sky);
+    background: var(--navy);
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .process-text h4 {
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    color: var(--text-dark);
+  }
+
+  .process-text p {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ===== SCHEDULE ===== */
+  .schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .schedule-item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    background: white;
+    border: 1px solid var(--border);
+  }
+
+  .schedule-item.highlight {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+
+  .schedule-week {
+    font-size: 0.7rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-light);
+    line-height: 1.4;
+  }
+
+  .schedule-item.highlight .schedule-week { color: var(--sky); }
+
+  .schedule-task {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .schedule-item.highlight .schedule-task { color: rgba(255,255,255,0.85); }
+
+  .schedule-note {
+    font-size: 0.79rem;
+    color: var(--text-mid);
+    background: var(--blue-light);
+    padding: 1rem 1.1rem;
+    border-left: 3px solid var(--blue);
+    line-height: 1.75;
+  }
+
+  /* ===== CTA ===== */
+  .cta-card {
+    background: var(--navy);
+    color: white;
+    padding: 2.2rem 1.5rem;
+    border-bottom: none !important;
+  }
+
+  .cta-message {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0.8rem;
+  }
+
+  .cta-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+
+  .portfolio-link-box {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .portfolio-link-box span {
+    font-size: 0.67rem;
+    letter-spacing: 0.1em;
+    color: var(--sky);
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .portfolio-link-box a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    word-break: break-all;
+  }
+
+  /* ===== FOOTER ===== */
+  .proposal-footer {
+    padding: 1.8rem 0 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 1.5rem;
+  }
+
+  .footer-note {
+    font-size: 0.73rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 0.6rem;
+  }
+
+  .copyright { font-size: 0.7rem; color: #ccc; font-family: 'DM Mono', monospace; }
+
+  /* ===== DESKTOP (768px以上) ===== */
+  @media (min-width: 768px) {
+    .page-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 100vh;
+    }
+
+    .header-sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-nav {
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    .header-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .header-nav a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-nav a::before {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 1px;
+      background: var(--sky);
+      flex-shrink: 0;
+      opacity: 0.5;
+      transition: width 0.2s, opacity 0.2s;
+    }
+
+    .header-nav a:hover { color: white; }
+    .header-nav a:hover::before { width: 22px; opacity: 1; }
+
+    .sidebar-footer {
+      display: block;
+      margin-top: auto;
+      padding-top: 2rem;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.2);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .content-main {
+      padding: 4rem 3rem;
+      max-width: 760px;
+    }
+
+    /* PC: tech grid 2列 */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+
+    .tech-item { grid-template-columns: 80px 1fr; }
+
+    /* PC: schedule 4列グリッド */
+    .schedule-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .schedule-item {
+      display: block;
+      border: none;
+      padding: 1rem 0.9rem;
+    }
+
+    .schedule-week { margin-bottom: 0.4rem; }
+
+    .cta-card { padding: 2.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-layout">
+
+  <header class="header-sidebar">
+    <div class="badge">PROPOSAL</div>
+    <h1 class="hero-title">求人メディアサイト<br>制作ご提案</h1>
+    <p class="hero-subtitle">ご応募した件について、機能構成のイメージをまとめました。参考になれば幸いです。</p>
+    <p class="hero-note">LP Studio Nova</p>
+    <div style="width:32px;height:1px;background:var(--sky);margin:1.5rem 0;opacity:.4;"></div>
+    <nav class="header-nav">
+      <ul>
+        <li><a href="#concept">制作の考え方</a></li>
+        <li><a href="#features">実装機能一覧</a></li>
+        <li><a href="#flow">サイト回遊フロー</a></li>
+        <li><a href="#tech">技術構成</a></li>
+        <li><a href="#process">進め方</a></li>
+        <li><a href="#schedule">スケジュール</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer"><p>LP Studio Nova</p></div>
+  </header>
+
+  <main class="content-main">
+
+    <section id="concept" class="concept-hero">
+      <p class="concept-label">Concept</p>
+      <h2 class="concept-headline">
+        「記事で集客し、<br>求人へつなげる」<br>設計を意識します。
+      </h2>
+      <p class="concept-body">
+        メディア機能と求人機能を単に並べるのではなく、「記事を読んだ人が自然に求人へ流れる導線」を設計することが重要だと考えています。ブログカテゴリと求人のエリア・職種を連動させ、記事から関連求人へのリンクを自然に設置することで、メディアとしての集客力を採用成果につなげる構造を作ります。将来的な機能追加も見据えた拡張しやすい構成で構築します。
+      </p>
+    </section>
+
+    <section id="features" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">1</div>
+        <h2>実装機能一覧</h2>
+      </div>
+      <div class="feature-list">
+        <div class="feature-item">
+          <span class="feature-tag media">MEDIA</span>
+          <div class="feature-text">
+            <h4>ブログ機能（記事投稿・カテゴリ管理）</h4>
+            <p>WordPressの投稿機能をカスタマイズ。カテゴリ・タグで記事を整理し、SEO流入の基盤を作ります。</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-tag job">JOB</span>
+          <div class="feature-text">
+            <h4>求人投稿機能（カスタム投稿タイプ）</h4>
+            <p>管理画面から求人を追加・編集・削除できる専用の投稿タイプを実装します。</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-tag job">JOB</span>
+          <div class="feature-text">
+            <h4>求人一覧・詳細ページ</h4>
+            <p>エリア別・職種別で絞り込める求人一覧と、各求人の詳細ページを構築します。</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-tag job">JOB</span>
+          <div class="feature-text">
+            <h4>応募フォーム（メール通知対応）</h4>
+            <p>各求人ページに応募フォームを設置。応募時にメール通知が届く設定まで対応します。</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-tag ux">UX</span>
+          <div class="feature-text">
+            <h4>記事→求人への導線設計</h4>
+            <p>記事内・記事末尾に関連求人を自動表示。メディアで集めた読者を求人へ誘導します。</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-tag ux">UX</span>
+          <div class="feature-text">
+            <h4>エリア別分類（東京・大阪など）</h4>
+            <p>タクソノミーでエリアを管理。求人・記事両方にエリア絞り込みを実装します。</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-tag ops">OPS</span>
+          <div class="feature-text">
+            <h4>スマートフォン対応（レスポンシブ）</h4>
+            <p>全ページスマホ・タブレット表示に最適化。モバイルユーザーの利便性を確保します。</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-tag ops">OPS</span>
+          <div class="feature-text">
+            <h4>基本操作マニュアル・初期設定</h4>
+            <p>投稿方法・求人追加方法など、運用に必要な操作マニュアルを納品時にお渡しします。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">2</div>
+        <h2>サイト回遊フロー</h2>
+      </div>
+      <div class="site-flow">
+        <div class="site-flow-item">
+          <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+          <div class="flow-content">
+            <h4>検索流入・SNS流入</h4>
+            <p>ブログ記事がSEOで上位表示され、求職者・業界関心層が流入します。</p>
+            <span class="flow-badge">MEDIA</span>
+          </div>
+        </div>
+        <div class="site-flow-item">
+          <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+          <div class="flow-content">
+            <h4>記事を読む</h4>
+            <p>カテゴリ・エリアで整理されたブログ記事を読み、サイトへの信頼感が醸成されます。</p>
+            <span class="flow-badge">MEDIA</span>
+          </div>
+        </div>
+        <div class="site-flow-item">
+          <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+          <div class="flow-content">
+            <h4>記事内の関連求人へ遷移</h4>
+            <p>記事末尾・サイドバーに関連求人が自動表示。自然な流れで求人ページへ誘導します。</p>
+            <span class="flow-badge">UX</span>
+          </div>
+        </div>
+        <div class="site-flow-item">
+          <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+          <div class="flow-content">
+            <h4>求人一覧・詳細を確認</h4>
+            <p>エリア・職種で絞り込みながら求人を探し、詳細ページで条件を確認します。</p>
+            <span class="flow-badge">JOB</span>
+          </div>
+        </div>
+        <div class="site-flow-item">
+          <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+          <div class="flow-content">
+            <h4>応募フォームから応募</h4>
+            <p>各求人ページの応募フォームから応募。管理者にメール通知が届きます。</p>
+            <span class="flow-badge">JOB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">3</div>
+        <h2>技術構成</h2>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-item">
+          <p class="tech-label">CMS</p>
+          <p class="tech-value">WordPress（カスタム投稿タイプ・カスタムタクソノミー）</p>
+        </div>
+        <div class="tech-item">
+          <p class="tech-label">テーマ</p>
+          <p class="tech-value">要件に合わせて選定・提案（Cocoon / Kadence等）またはカスタムテーマ</p>
+        </div>
+        <div class="tech-item">
+          <p class="tech-label">フォーム</p>
+          <p class="tech-value">Contact Form 7 / WPForms（メール通知・自動返信対応）</p>
+        </div>
+        <div class="tech-item">
+          <p class="tech-label">SEO</p>
+          <p class="tech-value">Yoast SEO / All in One SEO（基本設定・OGP対応）</p>
+        </div>
+        <div class="tech-item">
+          <p class="tech-label">レスポンシブ</p>
+          <p class="tech-value">全ページスマートフォン・タブレット対応</p>
+        </div>
+        <div class="tech-item">
+          <p class="tech-label">拡張性</p>
+          <p class="tech-value">将来的な機能追加・ページ増設がしやすい構成で設計</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">4</div>
+        <h2>進め方</h2>
+      </div>
+      <div class="process-list">
+        <div class="process-item">
+          <span class="process-num">01</span>
+          <div class="process-text">
+            <h4>ヒアリング・要件確定</h4>
+            <p>テーマ・プラグイン選定・機能の優先順位・デザインイメージを確認します。参考サイトがあればご共有ください。</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <span class="process-num">02</span>
+          <div class="process-text">
+            <h4>構成・設計</h4>
+            <p>ページ構成・カスタム投稿タイプの設計・導線設計を共有し、方向性を確認します。</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <span class="process-num">03</span>
+          <div class="process-text">
+            <h4>デザイン・コーディング・WordPress実装</h4>
+            <p>テスト環境で構築しながら確認いただきます。シンプル・清潔感のあるデザインで仕上げます。</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <span class="process-num">04</span>
+          <div class="process-text">
+            <h4>確認・修正・納品</h4>
+            <p>動作確認・修正対応後、操作マニュアルとともに納品します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">5</div>
+        <h2>スケジュール感</h2>
+      </div>
+      <div class="schedule-list">
+        <div class="schedule-item">
+          <p class="schedule-week">1週目</p>
+          <p class="schedule-task">ヒアリング・構成確定・テーマ選定</p>
+        </div>
+        <div class="schedule-item highlight">
+          <p class="schedule-week">2週目</p>
+          <p class="schedule-task">デザイン・WP実装・カスタム投稿設定</p>
+        </div>
+        <div class="schedule-item highlight">
+          <p class="schedule-week">3週目</p>
+          <p class="schedule-task">全機能実装・フォーム・導線設計</p>
+        </div>
+        <div class="schedule-item">
+          <p class="schedule-week">4週目</p>
+          <p class="schedule-task">確認・修正・マニュアル作成・納品</p>
+        </div>
+      </div>
+      <div class="schedule-note">
+        ご希望の2〜4週間での納品に対応可能です。ヒアリング後、優先機能から着手し、段階的に完成させる進め方も対応できます。
+      </div>
+    </section>
+
+    <section class="cta-card">
+      <p class="cta-message">もし参考になれば、<br>うれしいです。</p>
+      <p class="cta-sub">ご検討中のところ失礼いたしました。機能の追加・削除や構成変更など、ご要望があればお気軽にご相談ください。</p>
+      <div class="portfolio-link-box">
+        <span>// PORTFOLIO</span>
+        <a href="https://lp-studio-nova.github.io/lp-studio-nova-portfolio/" target="_blank" rel="noopener noreferrer">
+          lp-studio-nova.github.io/lp-studio-nova-portfolio/
+        </a>
+      </div>
+    </section>
+
+    <footer class="proposal-footer">
+      <p class="footer-note">※本ページは求人メディアサイト制作のご提案イメージです。<br>実際の機能・デザインはヒアリング後に最適化いたします。</p>
+      <p class="copyright">&copy; LP Studio Nova</p>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
